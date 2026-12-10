@@ -54,6 +54,59 @@ jobs:
             exit 1
           fi
 
+      # ⛔ THE RELEASE MUST ALREADY EXIST, AND UNTIL 2026-12-11 NOTHING SAID SO
+      # UNTIL AFTER THE BUILD. README's "Releasing" states it in bold — "Create
+      # the GitHub release first — CI will not create one" — and every upload
+      # below is a `gh release upload --clobber` against a tag that must exist.
+      #
+      # WHAT ACTUALLY HAPPENED WHEN SOMEBODY SKIPPED IT (0.3.8, run
+      # 48578245658): `macos-15-intel` and `ubuntu-22.04` failed after ~5
+      # minutes of building, `macos-latest` never got a runner, and
+      # ⛔ **`windows-2022` REPORTED SUCCESS HAVING UPLOADED NOTHING** —
+      # electron-builder's implicit CI publishing fails OPEN:
+      #
+      #   • skipped publishing  file=…setup.exe  reason=release doesn't exist
+      #     and not created because "publish" is not "always"
+      #
+      # It logs that and exits 0. The `gh release upload` lines never run on
+      # Windows because they sit in the code-signing branch, which is skipped
+      # while `windowsEVCodeSigning` is false. So the only job that told the
+      # truth was `merge-mac-yamls`, which has an explicit check and throws.
+      #
+      # A green build that shipped nothing is worse than a red one, so this
+      # asks the question BEFORE spending the build — the same shape as the
+      # pouch check above, and for the same reason.
+      #
+      # ⛔ IT LISTS RELEASES RATHER THAN FETCHING THE TAG. A DRAFT release is
+      # not returned by `GET /releases/tags/{tag}`, and draft is the documented
+      # and recommended state to build into — so fetching the tag would reject
+      # exactly the setup the README tells you to use. `merge-mac-yamls.mjs`
+      # searches the list for this same reason.
+      - name: Check that the release this build uploads to already exists
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.kangarooConfig.outputs.APP_VERSION }}"
+          if ! gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+               --jq '.[].tag_name' | grep -qx "v$VERSION"; then
+            echo "Error: no release tagged v$VERSION in $GITHUB_REPOSITORY."
+            echo
+            echo "Every upload step here is 'gh release upload --clobber' against"
+            echo "a tag that must already exist, and electron-builder SILENTLY"
+            echo "SKIPS its own upload when the release is missing — so without"
+            echo "this check a build can go green having shipped nothing."
+            echo
+            echo "Create it first (a DRAFT is fine and is recommended — it holds"
+            echo "the artifacts privately until you publish):"
+            echo "  gh release create v$VERSION --draft --target <release sha> \\"
+            echo "    --title '...' --notes-file <notes>"
+            echo
+            echo "See 'Releasing' in README.md."
+            exit 1
+          fi
+          echo "release v$VERSION found — uploads have somewhere to go"
+
       - name: Setup for macOS code signing
         if: (matrix.platform == 'macos-15-intel' || matrix.platform == 'macos-latest') && steps.kangarooConfig.outputs.MACOS_CODE_SIGNING == 'true'
         uses: matthme/import-codesign-certs@5565bb656f60c98c8fc515f3444dd8db73545dc2

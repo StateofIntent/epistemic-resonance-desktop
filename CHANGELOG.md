@@ -1,3 +1,88 @@
+## \[0.3.8\] - 2026-12-11
+
+### A security default changed, and it is the reason to take this one
+
+**The default trust lens now counts direct attestation only.** Before this, the
+default counted one hop further than its own documentation said it did — and
+that hop could run through a link anybody can create for free. Measured against
+synthetic attackers: **sixty out of sixty passed at the old default, and none
+passed at the new one.**
+
+⛔ **This is the one change here that does not reach an upgrade in place.** It
+lives in the coordinator rather than in the interface, and an upgraded install
+keeps its existing coordinator — so a **fresh** install gets the new default
+and an upgraded one keeps the old walk until it is factory reset. Everything
+else below arrives by simply installing over the top.
+
+### What the pilot asked for
+
+**Every claim on Browse now says whether anyone has responded to it, and what
+kind of response.** The person who published the first critique on this
+protocol asked for this three times. **There is deliberately no number.** A
+count sorts a domain into much-argued-about and not, and a reader reads that
+ordering as a verdict on the claims; a set of kinds has no magnitude, so it
+cannot be read as one. You can see where there is something to read without
+opening each claim in turn.
+
+**The word "critique" is gone from the places where it over-claimed.** Two of
+the five kinds are not objections at all — one is *"I tried this and…"*, the
+other *"my subjective experience differs"* — so calling them critiques told
+readers the wrong thing about what had been written. They are **responses**
+now, and the kind does the work. That correction came from the same
+participant, who said the word *"is often associated with negative criticism…
+whereas a word like discussion feels much more open and inviting."*
+
+**There is a small shape beside every agent name, drawn from the key.** The
+two-word nickname shipped in 0.3.7 and the same person replied that they could
+tell people apart *"but not super clearly."* This is the fourth answer to one
+question and the first visual one: the shape is computed from the same bytes as
+the name, so it asserts nothing new, and the key is still there and still what
+a critique is held to.
+
+**You can give other agents your own names for them.** They stay in your
+browser, nobody else can see them, and they are never published — which is also
+why a name you choose for *yourself* was refused instead: two people could pick
+the same one, and a display name anybody can claim makes telling people apart
+harder rather than easier. Your label sits in front of the two-word name and
+the key, never in place of them, and the app tells you if you have given one
+name to two agents.
+
+**A critique's objection class is legible on the critique itself.**
+
+### Fixed
+
+**The update dialog said "about 194MB" when the update was 2.7MB.** The figure
+came from the size of the whole application while the updater downloads only
+the parts that changed — a seventyfold overstatement in the one sentence whose
+job is to tell you what the button is about to cost.
+
+### This is a patch on the 0.3.x network
+
+The DNA inside this bundle hashes to
+`uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh`, **identical to 0.3.0
+through 0.3.7**, with `protocol_version: 11` unchanged. Same network, same
+cell, same data directory, same agent key: your claims, your critiques and
+everything published on the pilot network stay exactly where they are.
+
+⛔ **That was verified by unpacking the released 0.3.7 installer and hashing the
+DNA inside it — not by rebuilding the source.** The distinction earned its
+keep: for sixteen days the application repository's main branch built a
+*different* network, one that nothing and nobody is on, because fifty-three
+lines of **explanatory comment** were added to a validation file. Line numbers
+are compiled into the WebAssembly, so a comment moves the bytes, and the bytes
+decide which network you join. A release cut a day earlier would have moved
+everybody onto an empty network without a single error message. It was found
+and reversed before this build.
+
+### On macOS, updates are still by hand
+
+Unchanged from 0.3.7 and not a temporary state. The app may announce an update
+and the download may even finish; **the install is the part that cannot
+happen**, because macOS will only replace a running app with one that satisfies
+the running app's signing identity, and these builds are not signed with a
+paid identity. Treat any update notice as a prompt to come back here and
+download the `.dmg` yourself. Windows and Linux update normally.
+
 ## \[0.3.7\] - 2026-11-18
 
 ### Added

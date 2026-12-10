@@ -331,7 +331,89 @@ export default defineConfig({
   // EVERYTHING HERE IS UI-ONLY, SO AN UPGRADE IN PLACE GETS ALL OF IT. Neither
   // the coordinator nor the integrity zome moved at all, which is why the hash
   // above is unchanged and why there is nothing to say about validation.
-  version: '0.3.7',
+  // 0.3.8 IS A PATCH, AND IT IS THE FIRST RELEASE HERE THAT ALMOST WASN'T ONE.
+  // The bundle is repacked from the app repo at `15060d8` and carries sixteen
+  // UI commits plus one fix from this repository. ⛔ READ THE HASH NOTE BELOW
+  // BEFORE ANYTHING ELSE: a bundle packed from that repo's `main` at any point
+  // between 2026-11-25 and 2026-12-11 would have FORKED the network this app
+  // and the pilot are on, and nothing in either repository said so.
+  //
+  // WHAT A PARTICIPANT GETS, and all of it reaches an upgrade in place because
+  // every item is UI:
+  //
+  //   * Every claim on Browse says WHETHER anyone has responded to it and what
+  //     KIND of response, with no number anywhere (app repo 6.28 + 6.31). The
+  //     pilot's first publisher asked for this three times. The absence of a
+  //     count is the design and not an omission: a count sorts a domain into
+  //     much-argued-about and not, which a reader reads as a ranking. A set of
+  //     kinds has no magnitude, so it cannot be read as one.
+  //   * The word "critique" is gone where it over-claimed (6.31). Two of the
+  //     five kinds are not objections at all by the zome's own comments —
+  //     Experiential is "I tried this and...", Phenomenological is "my
+  //     subjective experience differs" — so they are RESPONSES now and the
+  //     kind does the work. That correction came from the participant too.
+  //   * A SHAPE beside every agent name, drawn from the key (6.23's third
+  //     report, 6.32). The two-word mnemonic shipped in 0.3.7 and the same
+  //     person replied that they could tell people apart "but not super
+  //     clearly" — so this is the fourth answer to one question, and it is
+  //     visual because the previous three were textual.
+  //   * YOUR OWN NAMES for other agents (6.23's last decision). Local to your
+  //     browser, visible to nobody, never published — so it cannot be used to
+  //     impersonate anyone, which is why a self-chosen published name was
+  //     refused instead. The mnemonic and the key stay beside it.
+  //   * The objection class is legible per critique (3.11b).
+  //   * ⛔ A SECURITY DEFAULT MOVED, AND IT BELONGS IN THE HEADLINE RATHER
+  //     THAN HERE: the default trust lens now counts DIRECT attestation only
+  //     (app repo item 614(a), row 1.39a). The old default counted one hop
+  //     further than its own documentation, and that hop could run through a
+  //     free link — measured, 60 of 60 sybils passed at the old default and 0
+  //     at the new one. ⛔ This is COORDINATOR code, so a FRESH install gets it
+  //     and an UPGRADED install keeps the old walk until it is factory reset.
+  //     1.18's asymmetry again, and it is the one item here that does not
+  //     reach an upgrade in place.
+  //   * And from this repository: the update consent dialog said "about 194MB"
+  //     while the updater fetched 2.7MB — a seventy-fold overstatement in the
+  //     one string whose job is to price the action (#21).
+  //
+  // ⛔⛔ THE HASH NOTE, AND IT IS WHY THIS BLOCK IS LONGER THAN THE REST.
+  // VERIFIED ON THE ARTIFACT, which is this file's standing test — and this
+  // time the test was pointed at the SHIPPED bundle rather than at another
+  // build of the tree, which is the step that had never been taken. The 0.3.7
+  // `.webhapp` was unpacked, its `.happ` unpacked again, and the DNA hashed:
+  //
+  //   shipped 0.3.7 bundle   uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh
+  //   this 0.3.8 bundle      uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh
+  //
+  // Identical, so this is the same network and the same cell: the conductor,
+  // the keystore and the agent key all survive the upgrade, and the twelve
+  // published claims and both Bitcoin anchors stay readable. `breakingVersion`
+  // maps every 0.3.x to the literal `0.3.x`, which is both the network seed
+  // suffix and the data directory name. A MINOR WOULD HAVE FORKED THE NETWORK
+  // THE PILOT IS RUNNING ON and stranded the always-on node.
+  //
+  // ⛔ AND THE APP REPO'S `main` DID EXACTLY THAT TO ITSELF FOR SIXTEEN DAYS.
+  // Between 2026-11-25 and 2026-12-11 it built
+  // `uhC0kZkP24VGGGXes9yE1OHRT9MudXPmmXiG3jhV6DvapmmCBI1V9` — a DHT nothing
+  // and nobody is on — because 53 lines of DOC COMMENT were inserted MID-FILE
+  // in `dna/integrity/src/lib.rs`. Line numbers are embedded in the compiled
+  // wasm (`wasm_error!` carries `::core::line!()` at 23 call sites), so a
+  // comment moves the bytes. Their row 8.97 found that on 2026-12-02 and built
+  // a gate for it; what nobody did was RETURN the tree, so the gate sat green
+  // while `main` could not build this app's network. Their row 7.58 returned it
+  // on 2026-12-11 by relocating those comments into SPEC, where that document
+  // had already said the integrity zome's caveats must live. **Nothing in this
+  // bundle is affected — but a 0.3.8 cut a day earlier would have forked every
+  // participant away from the corpus, silently.**
+  //
+  // THE UI WAS READ OUT OF THE BUNDLE, not trusted from the build log: the
+  // zipped `dist` inside this webhapp carries `epistemic-mobile-ui:petnames`
+  // and the literal "Your name for this agent" (the petname store and its
+  // editor), `agent-sigil-holder` (6.32), `critiqued-flag` (6.28), "species
+  // not loaded" (3.11b's `classLabel`) and "powderhorn" (a 6.23 wordlist entry
+  // that exists nowhere else in that project). A packed bundle wrapping a
+  // stale `dist/` is the failure their `pack-webhapp.sh` exists to prevent and
+  // it is cheap to confirm.
+  version: '0.3.8',
   macOSCodeSigning: false,
   windowsEVCodeSigning: false,
   fallbackToIndexHtml: true,

@@ -1,3 +1,87 @@
+## \[0.3.8\] - UNRELEASED
+
+<!-- ========================================================================
+⛔ THE PROSE IN THIS ENTRY IS H's TO WRITE. What follows is CONTENT, laid out
+so each item can be checked, not a draft to publish. Row 7.38 measured that a
+correctly-disciplined message still fails if its prose reads as LLM output, and
+the standing instruction from that row is to hand content rather than prose.
+Delete this comment block when the entry is written.
+
+VERIFIED FACTS, each re-checkable:
+  bundle packed from epistemic-happ 15060d8
+  DNA inside this bundle   uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh
+  DNA inside 0.3.7 bundle  uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh
+  -> identical, so same network, same cell, data/key/agent survive the upgrade
+  bundle size 2,076,373 B (0.3.7 was 2,028,132 B)
+  strings read OUT OF the packed dist: epistemic-mobile-ui:petnames,
+    "Your name for this agent", agent-sigil-holder, critiqued-flag,
+    "species not loaded", powderhorn
+
+THE ONE ITEM THAT IS NOT UI AND SO DOES NOT REACH AN UPGRADE IN PLACE:
+  614(a), the trust-lens default. It is coordinator code; a FRESH install gets
+  it, an UPGRADED install keeps the old walk until factory reset. 1.18's
+  asymmetry. Say this plainly — it is a security default.
+
+ORDER SUGGESTED BY WHAT A READER NEEDS FIRST, not by size:
+  1. 614(a)        the sybil default         <- headline, it is security
+  2. 6.28 + 6.31   responses visible + named <- asked for 3x by the pilot
+  3. 6.23 / 6.32   the shape beside a name   <- 4th answer to one question
+  4. 6.23 petnames your own names, local
+  5. 3.11b         objection class per critique
+  6. #21           the 194MB -> 2.7MB dialog
+========================================================================= -->
+
+### Added
+
+- **The default trust lens counts direct attestation only** (epistemic-happ
+  item 614(a), row 1.39a). ⛔ *Security.* The previous default counted one hop
+  further than its own documentation, and that hop could run through a freely
+  created link: **60 of 60 synthetic sybils passed at the old default and 0 at
+  the new one.** ⛔ **This one is coordinator code, so a fresh install gets it
+  and an install upgraded in place keeps the old walk until it is factory
+  reset** — unlike everything else below.
+- **Every claim on Browse says whether anyone has responded, and what kind**
+  (6.28, 6.31). The pilot's first publisher asked this three times. **There is
+  no number** — a count sorts a domain into much-argued-about and not, and a
+  reader reads that as a ranking; a set of kinds has no magnitude, so it
+  cannot be read as one.
+- **The word "critique" is gone where it over-claimed** (6.31). Two of the five
+  kinds are not objections by the zome's own comments — Experiential is *"I
+  tried this and…"*, Phenomenological is *"my subjective experience differs"*.
+  They are **responses** now, and the kind does the work. Also the
+  participant's point.
+- **A shape beside every agent name, drawn from the key** (6.23's third report,
+  6.32). The two-word mnemonic shipped in 0.3.7 and the same person replied
+  they could tell people apart *"but not super clearly"* — so this is the
+  fourth answer to one question, and the first visual one.
+- **Your own names for other agents** (6.23's last decision). **Local to your
+  browser, visible to nobody, never published**, so it cannot be used to
+  impersonate anyone — which is why a self-chosen *published* name was refused
+  instead. The two-word name and the key stay beside it.
+- **The objection class is legible per critique** (3.11b).
+
+### Fixed
+
+- **The update dialog said "about 194MB" while the updater fetched 2.7MB**
+  (#21) — a seventyfold overstatement in the one string whose job is to price
+  the action.
+
+### This is a patch on the 0.3.x network
+
+The DNA inside this bundle hashes to
+`uhC0kb-i4w7LvWd-pzqG3Wmm76P0U4pFZ3yGXhWzp-aRCpinsVDdh`, **identical to
+0.3.0 through 0.3.7**, with `protocol_version: 11` unchanged — same network,
+same cell, same data directory, same agent key.
+
+⛔ **Verified by unpacking the shipped 0.3.7 bundle and hashing the DNA inside
+it, rather than by rebuilding the source tree.** That distinction is not
+pedantry: for sixteen days the app repository's `main` built a *different*
+network — `uhC0kZkP24…`, which nothing and nobody is on — because 53 lines of
+**doc comment** were inserted mid-file in the integrity zome, and line numbers
+are embedded in the compiled WebAssembly. A 0.3.8 cut from that tree would
+have forked every participant away from the published corpus, silently. It was
+found and returned before this release; see epistemic-happ rows 8.97 and 7.58.
+
 ## \[0.3.7\] - 2026-11-18
 
 ### Added
